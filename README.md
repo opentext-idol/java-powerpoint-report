@@ -6,8 +6,6 @@ It renders various visualizations from Find into PowerPoint, e.g. a topic map, l
 
 It also has a report API to generate a composite report consisting of multiple visualizations rendered onto a single slide.
 
-This repo uses git-flow. develop is the development branch. master is the last known good branch.
-
 See https://opentext-idol.github.io/java-powerpoint-report/ for [project information](https://opentext-idol.github.io/java-powerpoint-report/project-info.html) and [Javadoc](https://opentext-idol.github.io/java-powerpoint-report/apidocs/index.html).
 
 ## Usage
