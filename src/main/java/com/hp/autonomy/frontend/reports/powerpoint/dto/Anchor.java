@@ -14,8 +14,12 @@
 
 package com.hp.autonomy.frontend.reports.powerpoint.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 /**
  * Anchor points to use when drawing a report. All units should be fractional between 0 and 1,
@@ -24,14 +28,10 @@ import lombok.NoArgsConstructor;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
+@SuperBuilder
+@Jacksonized
 public class Anchor {
-
-    public Anchor(final double x, final double y, final double width, final double height) {
-        this.x = x;
-        this.y = y;
-        this.width = width;
-        this.height = height;
-    }
 
     /** The left margin of the visualization, expressed as fraction between 0 and 1 of the available space. */
     private double x;
@@ -40,9 +40,11 @@ public class Anchor {
     private double y;
 
     /** The width of the visualization, expressed as fraction between 0 and 1 of the available space. */
+    @Builder.Default
     private double width = 1;
 
     /** The height of the visualization, expressed as fraction between 0 and 1 of the available space. */
+    @Builder.Default
     private double height = 1;
 
 }

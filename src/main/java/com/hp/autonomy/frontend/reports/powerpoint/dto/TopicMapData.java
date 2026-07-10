@@ -14,10 +14,13 @@
 
 package com.hp.autonomy.frontend.reports.powerpoint.dto;
 
-import java.util.ArrayList;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.extern.jackson.Jacksonized;
+
+import java.util.ArrayList;
 
 /**
  * DTO to represent topic map data.
@@ -36,6 +39,8 @@ public class TopicMapData implements ComposableElement {
     @Data
     @NoArgsConstructor
     @AllArgsConstructor
+    @Builder
+    @Jacksonized
     public static class Path {
         /** The name of the polygon, which will be used to label it in the UI. */
         public String name;

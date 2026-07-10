@@ -16,10 +16,9 @@ package com.hp.autonomy.frontend.reports.powerpoint.dto;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
+import lombok.extern.jackson.Jacksonized;
 
 /**
  * A DTO representing a composite report consisting of one or more children.
@@ -38,21 +37,26 @@ public class ReportData {
     @Data
     @EqualsAndHashCode(callSuper = true)
     @NoArgsConstructor
+    @SuperBuilder
+    @Jacksonized
     public static class Child extends Anchor {
         /** Optional title. */
         private String title;
 
         /** Optional margin, can be set to zero if you don't want space around the visualizations. */
+        @Builder.Default
         private double margin = 3;
 
         /** Optional text margin, will be used to vertically separate the title from the visualization if the title is specified. */
+        @Builder.Default
         private double textMargin = 5;
 
         /** Font size for the optional title. */
+        @Builder.Default
         private double fontSize = 12;
 
         /** Font family for the optional title.  */
-        private String fontFamily = null;
+        private String fontFamily;
 
         public Child(final double x, final double y, final double width, final double height, final String title, final double margin, final double textMargin, final double fontSize, final String fontFamily, final ComposableElement data) {
             super(x, y, width, height);

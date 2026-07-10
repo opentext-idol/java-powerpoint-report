@@ -14,28 +14,18 @@
 
 package com.hp.autonomy.frontend.reports.powerpoint;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.Anchor;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.DategraphData;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.ListData;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.MapData;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.ReportData;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.SunburstData;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.TableData;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.TextData;
-import com.hp.autonomy.frontend.reports.powerpoint.dto.TopicMapData;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.net.URI;
-import java.util.Arrays;
+import com.hp.autonomy.frontend.reports.powerpoint.dto.*;
 import org.apache.poi.xslf.usermodel.XMLSlideShow;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.junit.MockitoJUnitRunner;
+import tools.jackson.databind.ObjectMapper;
+
+import java.io.*;
+import java.net.URI;
+import java.util.Arrays;
 
 import static java.io.File.createTempFile;
 
@@ -338,7 +328,9 @@ public class PowerPointServiceImplTest {
     }
 
     private static TopicMapData createTopicMapData() throws IOException {
-        return new ObjectMapper().readValue(PowerPointServiceImplTest.class.getResource("topicmap.json"), TopicMapData.class);
+        try (final InputStream stream = PowerPointServiceImplTest.class.getResourceAsStream("topicmap.json")) {
+            return new ObjectMapper().readValue(stream, TopicMapData.class);
+        }
     }
 
     @Test
@@ -362,7 +354,9 @@ public class PowerPointServiceImplTest {
     }
 
     private static MapData createMapData() throws IOException {
-        return new ObjectMapper().readValue(PowerPointServiceImplTest.class.getResource("map.json"), MapData.class);
+        try (final InputStream stream = PowerPointServiceImplTest.class.getResourceAsStream("map.json")) {
+            return new ObjectMapper().readValue(stream, MapData.class);
+        }
     }
 
     @Test
@@ -474,7 +468,10 @@ public class PowerPointServiceImplTest {
 
     @Test
     public void testReportByDeserialization() throws TemplateLoadException, IOException {
-        final ReportData report = new ObjectMapper().readValue(PowerPointServiceImplTest.class.getResource("report.json"), ReportData.class);
+        final ReportData report;
+        try (final InputStream stream = PowerPointServiceImplTest.class.getResourceAsStream("report.json")) {
+            report = new ObjectMapper().readValue(stream, ReportData.class);
+        }
 
         final XMLSlideShow pptx = pptxService.report(report, false);
         testWrite(pptx);
@@ -485,7 +482,10 @@ public class PowerPointServiceImplTest {
     @Test
     public void testMutipleTopicMapReportByDeserialization() throws TemplateLoadException, IOException {
         // This test checks that multiple topicmaps work (tricky since each would apply its own animations)
-        final ReportData report = new ObjectMapper().readValue(PowerPointServiceImplTest.class.getResource("reportMultiTopicmap.json"), ReportData.class);
+        final ReportData report;
+        try (final InputStream stream = PowerPointServiceImplTest.class.getResourceAsStream("reportMultiTopicmap.json")) {
+            report = new ObjectMapper().readValue(stream, ReportData.class);
+        }
 
         final XMLSlideShow pptx = pptxService.report(report, false);
         testWrite(pptx);
@@ -495,7 +495,10 @@ public class PowerPointServiceImplTest {
 
     @Test
     public void testMixedWidgetReportByDeserialization() throws TemplateLoadException, IOException {
-        final ReportData report = new ObjectMapper().readValue(PowerPointServiceImplTest.class.getResource("multiwidgetreport.json"), ReportData.class);
+        final ReportData report;
+        try (final InputStream stream = PowerPointServiceImplTest.class.getResourceAsStream("multiwidgetreport.json")) {
+            report = new ObjectMapper().readValue(stream, ReportData.class);
+        }
 
         final XMLSlideShow pptx = pptxService.report(report, false);
         testWrite(pptx);

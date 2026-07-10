@@ -15,8 +15,10 @@
 package com.hp.autonomy.frontend.reports.powerpoint.dto;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.extern.jackson.Jacksonized;
 
 /**
  * DTO to represent a table of data.
@@ -24,6 +26,8 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Jacksonized
 public class TableData implements ComposableElement {
 
     /** Number of rows. */

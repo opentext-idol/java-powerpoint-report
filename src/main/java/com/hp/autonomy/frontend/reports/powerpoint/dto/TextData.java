@@ -15,8 +15,10 @@
 package com.hp.autonomy.frontend.reports.powerpoint.dto;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.extern.jackson.Jacksonized;
 
 /**
  * DTO to represent text data to use in reports.
@@ -37,6 +39,9 @@ public class TextData implements ComposableElement {
      */
     @Data
     @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    @Jacksonized
     public static class Paragraph {
 
         /** Whether to render the text in bold. */
@@ -46,21 +51,16 @@ public class TextData implements ComposableElement {
         private boolean italic;
 
         /** The text to write. You can insert '\n' newlines for newlines. There isn't an implicit newline at the end. */
+        @Builder.Default
         private String text = "\n";
 
         /** The font colour. */
+        @Builder.Default
         private String color = "#000000";
 
         /** The font size. */
+        @Builder.Default
         private double fontSize = 12;
-
-        public Paragraph(final boolean bold, final boolean italic, final String text, final String color, final double fontSize) {
-            this.bold = bold;
-            this.italic = italic;
-            this.text = text;
-            this.color = color;
-            this.fontSize = fontSize;
-        }
     }
 
 }
